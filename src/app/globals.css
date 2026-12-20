@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-cream: #F7F1E3;
+  --bg-pattern: #E9DFC8;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-cream);
+    color: #2f3a2b;
+  }
+
+  body {
+    position: relative;
+    background-color: transparent;
+    color: #2f3a2b;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url('/images/vine-pattern.svg');
+    background-repeat: repeat;
+    background-size: 400px 400px;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+}
