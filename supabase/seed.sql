@@ -3,7 +3,7 @@
 -- =============================================================================
 
 insert into public.site_settings (id, brand_name, whatsapp_number, doctor_name, doctor_qualifications)
-values (1, 'SRI VISHNU AYURVEDIC HEALTH CARE', '919963998779', 'Dr. S Sri Lakshmi Bai', 'Ayurvedic Physician')
+values (1, 'SRI VISHNU AYURVEDIC HEALTH CARE', '919494049060', 'Our Ayurvedic Team', 'Traditional Care & Customer Support')
 on conflict (id) do nothing;
 
 insert into public.categories (name, slug, description, image_url, display_order) values
@@ -47,9 +47,9 @@ insert into public.brands (name, slug) values
 on conflict (slug) do nothing;
 
 insert into public.banners (title, subtitle, cta_label, cta_href, display_order) values
-  ('Doctor-Formulated Classical Ayurveda', 'Authentic Ayurvedic herbs prepared with traditional care. Place orders directly on WhatsApp.', 'Browse Formulations', '/products', 1),
+  ('Authentic Classical Ayurveda', 'Traditional Ayurvedic herbs prepared with care. Place orders directly on WhatsApp.', 'Browse Formulations', '/products', 1),
   ('Seasonal Immunity & Digestion Support', 'Explore Triphala, Giloy, Chyawanprash, and personalized Dosha-balancing kits.', 'Shop Immunity', '/products?concern=immunity', 2),
-  ('Need Guidance Before Ordering?', 'Book an online or clinic consultation with our Ayurvedic doctor.', 'Consult the Doctor', '/consult', 3);
+  ('Need Guidance Before Ordering?', 'Send an enquiry to Our Team for personalized wellness guidance.', 'Request Guidance', '/consult', 3);
 
 insert into public.coupons (code, discount_type, discount_value, min_order_amount, max_discount_amount) values
   ('WELCOME10', 'percent', 10, 499, 250),
@@ -57,7 +57,7 @@ insert into public.coupons (code, discount_type, discount_value, min_order_amoun
 on conflict (code) do nothing;
 
 insert into public.static_pages (slug, title, content) values
-  ('about', 'About Us', 'SRI VISHNU AYURVEDIC HEALTH CARE is led by Dr. S Sri Lakshmi Bai, dedicated to providing authentic classical and clinic-tested Ayurvedic formulations. Every batch is prepared with strict attention to herb quality, traditional processing methods, and cleanliness.'),
+  ('about', 'About Us', 'SRI VISHNU AYURVEDIC HEALTH CARE is dedicated to providing authentic classical and traditional Ayurvedic formulations. Every batch is prepared with strict attention to herb quality, traditional processing methods, and cleanliness.'),
   ('contact', 'Contact Us', 'For order enquiries, dosage questions, or clinic appointments, reach out directly via WhatsApp or visit our clinic during working hours. Our team responds promptly to help you choose the right pack sizes and track dispatches.'),
   ('faq', 'Frequently Asked Questions', 'How do I place an order?\nAdd products to your cart, enter your delivery address on checkout, and click "Place Order on WhatsApp". Your order ID is saved and sent directly to our clinic WhatsApp.\n\nHow do I pay?\nThere is no online payment gateway on this website. Payment details (UPI / bank transfer / cash on delivery where available) are confirmed manually by our team over WhatsApp.'),
   ('privacy-policy', 'Privacy Policy', 'We collect your name, phone number, email (optional), and delivery address solely to process and fulfill your Ayurvedic medicine orders and consultation requests. Your data is never sold to third parties.'),

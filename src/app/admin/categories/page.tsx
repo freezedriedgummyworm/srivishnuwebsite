@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { Trash2, Upload } from "lucide-react";
+import { Edit3, Trash2, Upload } from "lucide-react";
 
 interface CategoryRow {
   id: string;
@@ -16,6 +16,7 @@ interface CategoryRow {
 
 export default function AdminCategoriesPage() {
   const [categories, setCategories] = useState<CategoryRow[]>([]);
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
   const [parentId, setParentId] = useState("");
@@ -35,15 +36,43 @@ export default function AdminCategoriesPage() {
     load();
   }, [load]);
 
-  const handleCreate = async (e: React.FormEvent) => {
+  const resetForm = () => {
+    setEditingId(null);
+    setName("");
+    setSlug("");
+    setParentId("");
+    setImageUrl("");
+    setDisplayOrder(0);
+  };
+
+  const startEdit = (cat: CategoryRow) => {
+    setEditingId(cat.id);
+    setName(cat.name);
+    setSlug(cat.slug);
+    setParentId(cat.parent_id || "");
+    setImageUrl(cat.image_url || "");
+    setDisplayOrder(cat.display_order);
+    setMsg(null);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setMsg(null);
+
+    const nextSlug =
+      slug.trim() ||
+      name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
+
     const res = await fetch("/api/admin/categories", {
-      method: "POST",
+      method: editingId ? "PUT" : "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
+        id: editingId,
         name,
-        slug,
+        slug: nextSlug,
         parent_id: parentId || null,
         image_url: imageUrl || null,
         display_order: displayOrder,
@@ -53,11 +82,8 @@ export default function AdminCategoriesPage() {
     if (!res.ok) {
       setMsg(data.error || "Failed to save category.");
     } else {
-      setName("");
-      setSlug("");
-      setParentId("");
-      setImageUrl("");
-      setDisplayOrder(0);
+      setMsg(editingId ? "Category updated." : "Category created.");
+      resetForm();
       load();
     }
   };
@@ -76,6 +102,7 @@ export default function AdminCategoriesPage() {
     await fetch(`/api/admin/categories?id=${encodeURIComponent(id)}`, {
       method: "DELETE",
     });
+    if (editingId === id) resetForm();
     load();
   };
 
@@ -97,10 +124,23 @@ export default function AdminCategoriesPage() {
       </h1>
 
       <form
-        onSubmit={handleCreate}
+        onSubmit={handleSubmit}
         className="bg-cream-card border border-olive-border rounded p-4 space-y-3 text-xs"
       >
-        <h2 className="font-serif text-base font-semibold">Add Category / Sub-Category</h2>
+        <div className="flex items-center justify-between">
+          <h2 className="font-serif text-base font-semibold">
+            {editingId ? "Rename / Edit Category" : "Add Category / Sub-Category"}
+          </h2>
+          {editingId && (
+            <button
+              type="button"
+              onClick={resetForm}
+              className="text-xs text-olive-muted hover:underline"
+            >
+              Cancel Edit
+            </button>
+          )}
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
           <input
             type="text"
@@ -124,7 +164,7 @@ export default function AdminCategoriesPage() {
           >
             <option value="">Top-Level Category</option>
             {categories
-              .filter((c) => !c.parent_id)
+              .filter((c) => !c.parent_id && c.id !== editingId)
               .map((c) => (
                 <option key={c.id} value={c.id}>
                   Sub-category of: {c.name}
@@ -156,10 +196,10 @@ export default function AdminCategoriesPage() {
             type="submit"
             className="px-4 py-1.5 rounded bg-sage-dark hover:bg-amber-accent text-cream-card font-semibold"
           >
-            Create Category
+            {editingId ? "Save Category" : "Create Category"}
           </button>
         </div>
-        {msg && <p className="text-red-700">{msg}</p>}
+        {msg && <p className="text-sage-dark font-medium">{msg}</p>}
       </form>
 
       <div className="bg-cream-card border border-olive-border rounded overflow-x-auto">
@@ -196,7 +236,15 @@ export default function AdminCategoriesPage() {
                   <td className="p-2.5 max-w-[160px] truncate">
                     {cat.image_url || "-"}
                   </td>
-                  <td className="p-2.5 text-right">
+                  <td className="p-2.5 text-right space-x-3">
+                    <button
+                      type="button"
+                      onClick={() => startEdit(cat)}
+                      className="inline-flex items-center gap-1 text-sage-dark hover:underline"
+                    >
+                      <Edit3 className="w-3.5 h-3.5" />
+                      <span>Rename / Edit</span>
+                    </button>
                     <button
                       type="button"
                       onClick={() => handleDelete(cat.id)}

@@ -1,7 +1,7 @@
 import { MessageCircle, MapPin, Mail, Clock, PhoneCall } from "lucide-react";
 import { StaticPageView } from "@/components/StaticPageView";
 import { getSiteSettings } from "@/lib/data/catalog";
-import { formatPhoneDisplay } from "@/lib/format";
+import { formatPhoneDisplay, formatPhoneTelHref } from "@/lib/format";
 import { buildWhatsAppChatUrl } from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
@@ -19,10 +19,16 @@ export default async function ContactPage() {
             <div className="p-3 bg-cream border border-olive-border rounded space-y-1.5">
               <p className="font-semibold flex items-center gap-1.5">
                 <PhoneCall className="w-4 h-4 text-sage-dark" />
-                <span>Doctor &amp; Clinic WhatsApp</span>
+                <span>Customer Support &amp; WhatsApp</span>
               </p>
               <p className="text-olive-muted">
-                {settings.doctor_name} &middot; {formatPhoneDisplay(settings.whatsapp_number)}
+                Our Team &middot;{" "}
+                <a
+                  href={formatPhoneTelHref(settings.whatsapp_number)}
+                  className="font-medium text-sage-dark underline"
+                >
+                  {formatPhoneDisplay(settings.whatsapp_number)}
+                </a>
               </p>
             </div>
             <div className="p-3 bg-cream border border-olive-border rounded space-y-1.5">

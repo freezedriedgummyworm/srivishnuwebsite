@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { requireAdminApi } from "@/lib/supabase/auth";
 
 export async function GET() {
@@ -37,6 +38,7 @@ export async function POST(request: NextRequest) {
     .single();
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  revalidatePath("/", "layout");
   return NextResponse.json({ banner: data });
 }
 
@@ -62,6 +64,7 @@ export async function PATCH(request: NextRequest) {
     .eq("id", id);
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  revalidatePath("/", "layout");
   return NextResponse.json({ updated: true });
 }
 
@@ -75,5 +78,6 @@ export async function DELETE(request: NextRequest) {
 
   const { error } = await auth.db.from("banners").delete().eq("id", id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  revalidatePath("/", "layout");
   return NextResponse.json({ deleted: true });
 }

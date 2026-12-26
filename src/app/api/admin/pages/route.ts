@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { requireAdminApi } from "@/lib/supabase/auth";
 
 export async function GET() {
@@ -31,5 +32,7 @@ export async function PUT(request: NextRequest) {
     .upsert({ slug, title, content }, { onConflict: "slug" });
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  revalidatePath("/", "layout");
+  revalidatePath(`/${slug}`);
   return NextResponse.json({ updated: true });
 }

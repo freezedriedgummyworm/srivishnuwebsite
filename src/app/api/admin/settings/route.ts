@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { requireAdminApi } from "@/lib/supabase/auth";
 
 export async function GET() {
@@ -33,7 +34,7 @@ export async function PUT(request: NextRequest) {
         logo_url: body.logo_url || "/logo.jpeg",
         round_logo_url: body.round_logo_url || "/logo-round.jpeg",
         use_image_logo: Boolean(body.use_image_logo),
-        whatsapp_number: whatsappDigits || "919963998779",
+        whatsapp_number: whatsappDigits || "919494049060",
         announcement_text: String(body.announcement_text || ""),
         announcement_enabled: Boolean(body.announcement_enabled),
         free_shipping_threshold: Math.max(0, Number(body.free_shipping_threshold ?? 799)),
@@ -59,5 +60,6 @@ export async function PUT(request: NextRequest) {
     );
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  revalidatePath("/", "layout");
   return NextResponse.json({ updated: true });
 }

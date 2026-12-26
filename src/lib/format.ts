@@ -41,5 +41,16 @@ export function formatPhoneDisplay(rawNumber?: string): string {
   if (digits.length === 10) {
     return `+91 ${digits}`;
   }
-  return rawNumber || "+91 9963998779";
+  return rawNumber || "+91 9494049060";
+}
+
+export function formatPhoneTelHref(rawNumber?: string): string {
+  const digits = (rawNumber || "").replace(/\D/g, "");
+  if (digits.length === 10) {
+    return `tel:+91${digits}`;
+  }
+  if (digits.length >= 12) {
+    return `tel:+${digits}`;
+  }
+  return "tel:+919494049060";
 }

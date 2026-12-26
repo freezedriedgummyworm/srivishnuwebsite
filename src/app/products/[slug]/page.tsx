@@ -88,6 +88,11 @@ export default async function ProductDetailPage({
       availability: inStock
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
+      seller: {
+        "@type": "Organization",
+        name: settings.brand_name,
+        telephone: `+${settings.whatsapp_number.replace(/\D/g, "") || "919494049060"}`,
+      },
     },
     ...(product.review_count > 0
       ? {

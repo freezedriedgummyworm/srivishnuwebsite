@@ -4,7 +4,7 @@ import Link from "next/link";
 import { MessageCircle, ShieldAlert } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { useStore } from "@/context/StoreContext";
-import { HEALTH_DISCLAIMER, formatPhoneDisplay } from "@/lib/format";
+import { HEALTH_DISCLAIMER, formatPhoneDisplay, formatPhoneTelHref } from "@/lib/format";
 import { buildWhatsAppChatUrl } from "@/lib/whatsapp";
 
 export function Footer() {
@@ -26,9 +26,15 @@ export function Footer() {
         <div className="space-y-3">
           <BrandLogo variant="light" />
           <p className="text-xs text-cream/85 leading-relaxed">
-            {settings.doctor_name}
+            Customer Support &middot; Our Team
             <br />
-            Phone / WhatsApp: {formatPhoneDisplay(settings.whatsapp_number)}
+            Phone / WhatsApp:{" "}
+            <a
+              href={formatPhoneTelHref(settings.whatsapp_number)}
+              className="underline hover:text-amber-accent"
+            >
+              {formatPhoneDisplay(settings.whatsapp_number)}
+            </a>
             <br />
             {settings.clinic_address}
             <br />
@@ -90,7 +96,7 @@ export function Footer() {
           <ul className="space-y-1.5 text-xs text-cream/85">
             <li>
               <Link href="/consult" className="hover:underline">
-                Consult the Doctor
+                Wellness Guidance
               </Link>
             </li>
             <li>
@@ -162,7 +168,7 @@ export function Footer() {
             &copy; {new Date().getFullYear()} {settings.brand_name}. All rights reserved.
           </span>
           <span>
-            Orders placed via WhatsApp &middot; Manual confirmation &amp; payment arranged by clinic
+            Orders placed via WhatsApp &middot; Manual confirmation &amp; payment arranged by Customer Support
           </span>
         </div>
       </div>

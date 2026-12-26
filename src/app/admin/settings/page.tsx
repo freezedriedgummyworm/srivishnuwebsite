@@ -71,7 +71,7 @@ export default function AdminSettingsPage() {
           </div>
           <div>
             <label className="block font-semibold mb-1">
-              WhatsApp Order Number (with country code, e.g. 919876543210)
+              WhatsApp &amp; Phone Number (with country code, e.g. 919494049060)
             </label>
             <input
               type="text"
@@ -212,10 +212,10 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
-        {/* Doctor & Clinic Info */}
+        {/* Team & Store Contact Info */}
         <div className="border-t border-olive-border pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block font-semibold mb-1">Doctor Name</label>
+            <label className="block font-semibold mb-1">Team / Support Title</label>
             <input
               type="text"
               value={form.doctor_name || ""}
@@ -224,7 +224,7 @@ export default function AdminSettingsPage() {
             />
           </div>
           <div>
-            <label className="block font-semibold mb-1">Doctor Qualifications</label>
+            <label className="block font-semibold mb-1">Team Subtitle</label>
             <input
               type="text"
               value={form.doctor_qualifications || ""}
@@ -235,7 +235,7 @@ export default function AdminSettingsPage() {
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="block font-semibold mb-1">Doctor Bio</label>
+            <label className="block font-semibold mb-1">About Our Team Bio</label>
             <textarea
               rows={2}
               value={form.doctor_bio || ""}
@@ -244,7 +244,7 @@ export default function AdminSettingsPage() {
             />
           </div>
           <div>
-            <label className="block font-semibold mb-1">Clinic Address</label>
+            <label className="block font-semibold mb-1">Store Address</label>
             <input
               type="text"
               value={form.clinic_address || ""}
@@ -255,7 +255,7 @@ export default function AdminSettingsPage() {
             />
           </div>
           <div>
-            <label className="block font-semibold mb-1">Clinic Email</label>
+            <label className="block font-semibold mb-1">Support Email</label>
             <input
               type="email"
               value={form.clinic_email || ""}
@@ -264,7 +264,7 @@ export default function AdminSettingsPage() {
             />
           </div>
           <div>
-            <label className="block font-semibold mb-1">Clinic Hours</label>
+            <label className="block font-semibold mb-1">Support Hours</label>
             <input
               type="text"
               value={form.clinic_hours || ""}

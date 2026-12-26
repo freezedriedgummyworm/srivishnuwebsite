@@ -12,12 +12,13 @@ import {
   Heart,
   Menu,
   X,
-  Stethoscope,
+  PhoneCall,
+  HeartHandshake,
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { useStore } from "@/context/StoreContext";
 import { Category } from "@/types/store";
-import { formatINR } from "@/lib/format";
+import { formatINR, formatPhoneDisplay, formatPhoneTelHref } from "@/lib/format";
 import { createClient } from "@/lib/supabase/client";
 
 interface SuggestionItem {
@@ -294,13 +295,22 @@ export function Header({ categories }: { categories: Category[] }) {
               {cat.name}
             </Link>
           ))}
-          <Link
-            href="/consult"
-            className="ml-auto inline-flex items-center gap-1 text-amber-accent font-semibold hover:underline underline-offset-4"
-          >
-            <Stethoscope className="w-3.5 h-3.5" />
-            <span>Consult the Doctor</span>
-          </Link>
+          <div className="ml-auto flex items-center gap-4">
+            <a
+              href={formatPhoneTelHref(settings.whatsapp_number)}
+              className="hidden sm:inline-flex items-center gap-1 text-cream/90 hover:text-amber-accent"
+            >
+              <PhoneCall className="w-3.5 h-3.5" />
+              <span>{formatPhoneDisplay(settings.whatsapp_number)}</span>
+            </a>
+            <Link
+              href="/consult"
+              className="inline-flex items-center gap-1 text-amber-accent font-semibold hover:underline underline-offset-4"
+            >
+              <HeartHandshake className="w-3.5 h-3.5" />
+              <span>Wellness Guidance</span>
+            </Link>
+          </div>
         </div>
       </nav>
 
@@ -328,14 +338,21 @@ export function Header({ categories }: { categories: Category[] }) {
             onClick={() => setMobileMenuOpen(false)}
             className="block py-1.5 font-semibold text-sage-dark"
           >
-            Consult the Doctor
+            Wellness Guidance
           </Link>
+          <a
+            href={formatPhoneTelHref(settings.whatsapp_number)}
+            onClick={() => setMobileMenuOpen(false)}
+            className="block py-1.5 font-medium"
+          >
+            Call: {formatPhoneDisplay(settings.whatsapp_number)}
+          </a>
           <Link
             href="/about"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-1.5"
           >
-            About Clinic
+            About Us
           </Link>
           <Link
             href="/contact"

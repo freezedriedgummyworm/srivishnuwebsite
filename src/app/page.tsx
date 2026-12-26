@@ -50,8 +50,8 @@ export default async function HomePage() {
         <div className="bg-cream-card border border-olive-border rounded px-3 py-2.5 flex items-center gap-2.5">
           <Award className="w-5 h-5 text-sage-dark shrink-0" />
           <div>
-            <p className="text-xs font-semibold text-olive-text">Doctor Guided</p>
-            <p className="text-[11px] text-olive-muted">{settings.doctor_name}</p>
+            <p className="text-xs font-semibold text-olive-text">Traditional Care</p>
+            <p className="text-[11px] text-olive-muted">Guided by Our Team</p>
           </div>
         </div>
         <div className="bg-cream-card border border-olive-border rounded px-3 py-2.5 flex items-center gap-2.5">
@@ -235,7 +235,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* About the Doctor Strip */}
+      {/* About Our Team Strip */}
       {settings.show_doctor_strip && (
         <section className="bg-cream-card border border-olive-border rounded p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-start gap-4">
@@ -243,7 +243,7 @@ export default async function HomePage() {
             {settings.doctor_image_url ? (
               <Image
                 src={settings.doctor_image_url}
-                alt={settings.doctor_name}
+                alt={settings.brand_name}
                 width={80}
                 height={80}
                 className="w-full h-full object-cover"
@@ -254,10 +254,10 @@ export default async function HomePage() {
           </div>
           <div className="space-y-1">
             <span className="text-[11px] uppercase tracking-wider font-semibold text-sage-dark">
-              About the Doctor
+              About Our Pharmacy
             </span>
             <h2 className="font-serif text-base sm:text-lg font-semibold text-olive-text">
-              {settings.doctor_name}
+              {settings.brand_name}
             </h2>
             <p className="text-xs font-medium text-amber-accent">
               {settings.doctor_qualifications}
@@ -273,13 +273,13 @@ export default async function HomePage() {
             href="/consult"
             className="px-4 py-2 rounded bg-sage-dark hover:bg-amber-accent text-cream-card text-xs sm:text-sm font-semibold transition-colors"
           >
-            Book Consultation
+            Request Guidance
           </Link>
           <Link
             href="/about"
             className="px-4 py-2 rounded bg-cream hover:bg-cream-muted border border-olive-border text-olive-text text-xs sm:text-sm font-medium transition-colors"
           >
-            Read Clinic Story
+            Read Our Story
           </Link>
         </div>
       </section>

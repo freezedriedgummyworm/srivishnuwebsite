@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { requireAdminApi } from "@/lib/supabase/auth";
 
 function escapeCsvCell(val: unknown): string {
@@ -203,6 +204,8 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    revalidatePath("/", "layout");
+    revalidatePath("/products");
     return NextResponse.json({ imported });
   } catch {
     return NextResponse.json({ error: "Failed to import CSV." }, { status: 400 });

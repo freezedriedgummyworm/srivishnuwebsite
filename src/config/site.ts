@@ -3,7 +3,7 @@ export const siteConfig = {
    * Store brand name.
    */
   brandName: "SRI VISHNU AYURVEDIC HEALTH CARE",
-  brandTagline: "Authentic Ayurvedic Formulations by Dr. S Sri Lakshmi Bai",
+  brandTagline: "Authentic Ayurvedic Formulations & Traditional Care",
 
   /**
    * Logo configuration:
@@ -20,11 +20,11 @@ export const siteConfig = {
   },
 
   /**
-   * Fallback WhatsApp order number in international format without '+'.
+   * Fallback WhatsApp & phone number in international format without '+'.
    * Can be overridden at runtime from the admin settings stored in Supabase.
    */
   defaultWhatsappNumber:
-    process.env.NEXT_PUBLIC_DEFAULT_WHATSAPP_NUMBER || "919963998779",
+    process.env.NEXT_PUBLIC_DEFAULT_WHATSAPP_NUMBER || "919494049060",
 
   currency: {
     code: "INR",

@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Stethoscope, Clock, MapPin, CheckCircle2 } from "lucide-react";
+import { HeartHandshake, Clock, MapPin, CheckCircle2, PhoneCall } from "lucide-react";
 import { SiteSettings } from "@/types/store";
+import { formatPhoneDisplay, formatPhoneTelHref } from "@/lib/format";
 
 export function ConsultClient({ settings }: { settings: SiteSettings }) {
   const [patientName, setPatientName] = useState("");
@@ -63,33 +64,33 @@ export function ConsultClient({ settings }: { settings: SiteSettings }) {
     <div className="max-w-6xl mx-auto px-3 sm:px-4 py-5 space-y-6">
       <div className="border-b border-olive-border pb-2">
         <h1 className="font-serif text-xl sm:text-2xl font-semibold text-olive-text">
-          Consult the Ayurvedic Doctor
+          Ayurvedic Wellness Guidance
         </h1>
         <p className="text-xs sm:text-sm text-olive-muted mt-1">
-          Request a clinic or phone/WhatsApp consultation for personalized Prakriti assessment and formulation guidance.
+          Send an enquiry to Our Team for personalized Prakriti assessment and formulation guidance.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        {/* Doctor Bio Card */}
+        {/* Team Bio Card */}
         <section className="lg:col-span-5 bg-cream-card border border-olive-border rounded p-5 space-y-4">
           <div className="flex items-start gap-4">
             <div className="w-20 h-20 rounded bg-sage/20 border border-olive-border flex items-center justify-center shrink-0 overflow-hidden">
               {settings.doctor_image_url ? (
                 <Image
                   src={settings.doctor_image_url}
-                  alt={settings.doctor_name}
+                  alt={settings.brand_name}
                   width={80}
                   height={80}
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <Stethoscope className="w-9 h-9 text-sage-header" />
+                <HeartHandshake className="w-9 h-9 text-sage-header" />
               )}
             </div>
             <div>
               <h2 className="font-serif text-lg font-semibold text-olive-text">
-                {settings.doctor_name}
+                {settings.brand_name}
               </h2>
               <p className="text-xs font-semibold text-amber-accent mt-0.5">
                 {settings.doctor_qualifications}
@@ -103,6 +104,15 @@ export function ConsultClient({ settings }: { settings: SiteSettings }) {
 
           <div className="space-y-2 border-t border-olive-border pt-3 text-xs text-olive-muted">
             <div className="flex items-start gap-2">
+              <PhoneCall className="w-4 h-4 text-sage-dark shrink-0 mt-0.5" />
+              <a
+                href={formatPhoneTelHref(settings.whatsapp_number)}
+                className="font-medium text-sage-dark underline"
+              >
+                {formatPhoneDisplay(settings.whatsapp_number)}
+              </a>
+            </div>
+            <div className="flex items-start gap-2">
               <MapPin className="w-4 h-4 text-sage-dark shrink-0 mt-0.5" />
               <span>{settings.clinic_address}</span>
             </div>
@@ -113,20 +123,20 @@ export function ConsultClient({ settings }: { settings: SiteSettings }) {
           </div>
         </section>
 
-        {/* Appointment Request Form */}
+        {/* Guidance Request Form */}
         <section className="lg:col-span-7 bg-cream-card border border-olive-border rounded p-5">
           <h2 className="font-serif text-lg font-semibold text-olive-text border-b border-olive-border pb-2 mb-4">
-            Request an Appointment
+            Request Guidance / Enquiry
           </h2>
 
           {submitted ? (
             <div className="p-4 bg-sage/15 border border-sage-dark/40 rounded space-y-2 text-xs sm:text-sm">
               <div className="flex items-center gap-2 font-semibold text-sage-header">
                 <CheckCircle2 className="w-5 h-5" />
-                <span>Appointment Request Received</span>
+                <span>Request Received</span>
               </div>
               <p className="text-olive-text">
-                Thank you. Our clinic coordinator will contact you via phone or WhatsApp to confirm your consultation slot.
+                Thank you. Our Customer Support team will contact you via phone or WhatsApp to assist you.
               </p>
               <button
                 type="button"

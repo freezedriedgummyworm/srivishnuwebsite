@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(baseUrl),
     title: {
-      default: `${settings.brand_name} | Ayurvedic Pharmacy & Clinic Store`,
+      default: `${settings.brand_name} | Ayurvedic Pharmacy & Wellness Store`,
       template: `%s | ${settings.brand_name}`,
     },
     description: siteConfig.brandTagline,
@@ -49,10 +49,10 @@ export async function generateMetadata(): Promise<Metadata> {
       "Churna",
       "Tailam",
       "Vati",
-      "Ayurvedic doctor",
+      "Ayurvedic pharmacy",
     ],
     openGraph: {
-      title: `${settings.brand_name} | Ayurvedic Pharmacy & Clinic Store`,
+      title: `${settings.brand_name} | Ayurvedic Pharmacy & Wellness Store`,
       description: siteConfig.brandTagline,
       type: "website",
       locale: "en_IN",

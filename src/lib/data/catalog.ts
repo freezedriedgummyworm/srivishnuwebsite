@@ -76,27 +76,40 @@ function normalizeSiteSettings(settings: SiteSettings): SiteSettings {
       : settings.brand_name;
 
   const whatsapp =
-    !settings.whatsapp_number || settings.whatsapp_number === "91XXXXXXXXXX"
-      ? "919963998779"
+    !settings.whatsapp_number ||
+    settings.whatsapp_number === "91XXXXXXXXXX" ||
+    settings.whatsapp_number === "919963998779"
+      ? "919494049060"
       : settings.whatsapp_number;
 
-  const doctorName =
-    !settings.doctor_name || settings.doctor_name.includes("[Doctor Name]")
-      ? "Dr. S Sri Lakshmi Bai"
-      : settings.doctor_name;
+  const hasPersonalDoctorName =
+    !settings.doctor_name ||
+    settings.doctor_name.includes("[Doctor Name]") ||
+    settings.doctor_name.toLowerCase().includes("lakshmi") ||
+    /\bdr\.?\b/i.test(settings.doctor_name);
 
-  const doctorQual =
+  const teamName = hasPersonalDoctorName
+    ? "Our Ayurvedic Team"
+    : settings.doctor_name;
+
+  const teamQual =
     !settings.doctor_qualifications ||
-    settings.doctor_qualifications.includes("15+ Years")
-      ? "Ayurvedic Physician"
+    settings.doctor_qualifications.includes("15+ Years") ||
+    settings.doctor_qualifications === "Ayurvedic Physician"
+      ? "Traditional Care & Customer Support"
       : settings.doctor_qualifications;
+
+  const announcement =
+    settings.announcement_text?.replace(/doctor-formulated/gi, "traditional") ||
+    MOCK_SITE_SETTINGS.announcement_text;
 
   return detectPublicLogos({
     ...settings,
     brand_name: brand,
     whatsapp_number: whatsapp,
-    doctor_name: doctorName,
-    doctor_qualifications: doctorQual,
+    announcement_text: announcement,
+    doctor_name: teamName,
+    doctor_qualifications: teamQual,
   });
 }
 
@@ -312,7 +325,7 @@ export async function getAllProducts(): Promise<Product[]> {
       .eq("is_active", true)
       .order("created_at", { ascending: false });
 
-    if (error || !data || data.length === 0) return MOCK_PRODUCTS;
+    if (error || !data) return MOCK_PRODUCTS;
     return data.map((row) => mapSupabaseProduct(row as Record<string, unknown>));
   } catch {
     return MOCK_PRODUCTS;

@@ -98,7 +98,7 @@ export default function AdminBannersPage() {
             { key: "show_dosha_section", label: "Shop by Dosha" },
             { key: "show_best_sellers", label: "Best Sellers" },
             { key: "show_new_arrivals", label: "New Arrivals" },
-            { key: "show_doctor_strip", label: "About the Doctor Strip" },
+            { key: "show_doctor_strip", label: "About Our Pharmacy Strip" },
           ].map((sec) => (
             <label key={sec.key} className="inline-flex items-center gap-1.5">
               <input

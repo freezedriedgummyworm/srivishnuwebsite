@@ -18,9 +18,9 @@ export const MOCK_SITE_SETTINGS: SiteSettings = {
   logo_url: siteConfig.logo.src,
   round_logo_url: siteConfig.logo.roundSrc,
   use_image_logo: siteConfig.logo.useImage,
-  whatsapp_number: "919963998779",
+  whatsapp_number: "919494049060",
   announcement_text:
-    "Free shipping across India on orders above Rs. 799 | Authentic doctor-formulated Ayurveda",
+    "Free shipping across India on orders above Rs. 799 | Authentic Ayurvedic Formulations",
   announcement_enabled: true,
   free_shipping_threshold: 799,
   default_shipping_fee: 60,
@@ -33,13 +33,13 @@ export const MOCK_SITE_SETTINGS: SiteSettings = {
   show_concern_section: true,
   show_dosha_section: true,
   show_doctor_strip: true,
-  doctor_name: "Dr. S Sri Lakshmi Bai",
-  doctor_qualifications: "Ayurvedic Physician",
+  doctor_name: "Our Ayurvedic Team",
+  doctor_qualifications: "Traditional Care & Customer Support",
   doctor_bio:
-    "Practicing classical Ayurveda with a focus on individualized Prakriti assessment, authentic herbal formulations, and sustainable daily regimen guidance.",
+    "Dedicated to providing authentic classical and traditional Ayurvedic formulations, individualized Prakriti guidance, and attentive customer support.",
   doctor_image_url: null,
   clinic_address: "SRI VISHNU AYURVEDIC HEALTH CARE",
-  clinic_email: "clinic@example.com",
+  clinic_email: "support@srivishnuayurveda.com",
   clinic_hours: "Mon - Sat: 9:30 AM - 7:00 PM",
 };
 
@@ -152,9 +152,9 @@ export const MOCK_BRANDS: Brand[] = [
 export const MOCK_BANNERS: Banner[] = [
   {
     id: "ban-1",
-    title: "Doctor-Formulated Classical Ayurveda",
+    title: "Authentic Classical Ayurveda",
     subtitle:
-      "Authentic Ayurvedic herbs prepared with traditional care. Place orders directly on WhatsApp.",
+      "Traditional Ayurvedic herbs prepared with care. Place orders directly on WhatsApp.",
     cta_label: "Shop All Formulations",
     cta_href: "/products",
     image_url: null,
@@ -172,10 +172,10 @@ export const MOCK_BANNERS: Banner[] = [
   },
   {
     id: "ban-3",
-    title: "Unsure Which Formulation Suits Your Prakriti?",
+    title: "Need Guidance Choosing a Formulation?",
     subtitle:
-      "Request an appointment with our Ayurvedic physician before ordering.",
-    cta_label: "Consult the Doctor",
+      "Send an enquiry to Our Team for personalized Prakriti and wellness support.",
+    cta_label: "Request Guidance",
     cta_href: "/consult",
     image_url: null,
     display_order: 3,
@@ -607,15 +607,15 @@ export const MOCK_COUPONS: Coupon[] = [
 export const MOCK_STATIC_PAGES: Record<string, StaticPage> = {
   about: {
     slug: "about",
-    title: "About Our Clinic & Pharmacy",
+    title: "About SRI VISHNU AYURVEDIC HEALTH CARE",
     content:
-      "SRI VISHNU AYURVEDIC HEALTH CARE is led by Dr. S Sri Lakshmi Bai, dedicated to providing authentic classical and clinic-tested Ayurvedic formulations.\n\nEvery batch is prepared with strict attention to herb identity, traditional processing methods, and cleanliness. Customers can browse formulations online and confirm orders directly with our clinic team on WhatsApp.",
+      "SRI VISHNU AYURVEDIC HEALTH CARE is dedicated to providing authentic classical and traditional Ayurvedic formulations.\n\nEvery batch is prepared with strict attention to herb identity, traditional processing methods, and cleanliness. Customers can browse formulations online and confirm orders directly with our support team on WhatsApp.",
   },
   contact: {
     slug: "contact",
     title: "Contact Us",
     content:
-      "Have questions about pack sizes, ingredient compatibility, or your order status? Connect with our clinic team directly via WhatsApp or visit us during clinic hours.",
+      "Have questions about pack sizes, ingredient compatibility, or your order status? Connect with our Customer Support team directly via phone or WhatsApp during working hours.",
   },
   faq: {
     slug: "faq",
