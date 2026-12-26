@@ -30,8 +30,12 @@ export default function LoginPage() {
         router.push("/account");
         router.refresh();
       }
-    } catch {
-      setError("Authentication is not configured yet.");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Authentication is not configured yet."
+      );
     } finally {
       setLoading(false);
     }
@@ -48,8 +52,12 @@ export default function LoginPage() {
         },
       });
       if (authError) setError(authError.message);
-    } catch {
-      setError("Google login requires Supabase Auth configuration.");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Google login requires Supabase Auth configuration."
+      );
     }
   };
 

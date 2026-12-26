@@ -36,8 +36,12 @@ export default function SignupPage() {
           "Account created! Check your email for confirmation (if enabled), then sign in."
         );
       }
-    } catch {
-      setError("Registration requires Supabase Auth configuration.");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Registration requires Supabase Auth configuration."
+      );
     } finally {
       setLoading(false);
     }
@@ -54,8 +58,12 @@ export default function SignupPage() {
         },
       });
       if (authError) setError(authError.message);
-    } catch {
-      setError("Google signup requires Supabase Auth configuration.");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Google signup requires Supabase Auth configuration."
+      );
     }
   };
 
