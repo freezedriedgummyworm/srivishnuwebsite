@@ -44,6 +44,7 @@ export function Header({ categories }: { categories: Category[] }) {
   const searchContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let subscription: { unsubscribe: () => void } | null = null;
     try {
       const supabase = createClient();
       supabase.auth
@@ -52,9 +53,20 @@ export function Header({ categories }: { categories: Category[] }) {
           setUserEmail(data.user?.email || null);
         })
         .catch(() => {});
+
+      const { data: listener } = supabase.auth.onAuthStateChange(
+        (_event, session) => {
+          setUserEmail(session?.user?.email || null);
+        }
+      );
+      subscription = listener.subscription;
     } catch {
       // Supabase not configured yet
     }
+
+    return () => {
+      subscription?.unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
